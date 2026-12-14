@@ -8,8 +8,6 @@ import io.kotest.matchers.shouldBe
 class CalculadoraDeDescuentosServiceTest : BehaviorSpec({
 
     val calculadora = CalculadoraDeDescuentosService()
-    const val BLACK_FRIDAY="BLACK_FRIDAY"
-    const val PRIMERA_COMPRA="PRIMERA_COMPRA"
 
     Given("la calculadora de descuentos") {
 
@@ -39,20 +37,6 @@ class CalculadoraDeDescuentosServiceTest : BehaviorSpec({
 
                 resultado shouldBe 75.0
             }
-        }
-    }
-
-    data class Cupon( val nombre:String){
-        fun calcularMontoDeLaCompra(monto:Double):Double0{
-            return when(nombre){
-                BLACK_FRIDAY ->
-                    if (monto > 500.0){
-                        monto * 0.70
-                    }
-                else {monto}
-            }
-                PRIMERA_COMPRA -> monto * 0.85
-
         }
     }
 })
